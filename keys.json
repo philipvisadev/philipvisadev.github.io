@@ -2,6 +2,7 @@
   "_help": "Business / gift key fingerprints, read by the apps' 'Have a code?' (RedeemCode.kt). Made by make-keys.sh – don't edit by hand. Only sha256 fingerprints are here, never the keys. Value = app the key unlocks, or all.",
   "version": 1,
   "keys": {
+    "ab790d7fd26dcad6915ff422554c3342024f361bc95027aa93267f060e693cb8": "visaplay",
     "_end": ""
   }
 }
