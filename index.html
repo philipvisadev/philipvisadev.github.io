@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Visagie Apps – small apps, seriously powerful</title>
-<meta name="description" content="Six Android apps that work together: VisaPdf – the PDF office in your pocket, VisaPlay video &amp; music player with world radio, VisaCook recipes &amp; cocktails, VisaSched smart reminders, VisaKeep dates, lists &amp; budget, and VisaRelax family games. Made in South Africa.">
+<meta name="description" content="Seven Android apps that work together: VisaPdf – the PDF office in your pocket, VisaPlay video &amp; music player with world radio, VisaCook recipes &amp; cocktails, VisaSched smart reminders, VisaKeep dates, lists &amp; budget, VisaRelax family games and VisaCode, learn to code with a springbok. Made in South Africa.">
 <meta property="og:title" content="Visagie Apps – small apps, seriously powerful">
-<meta property="og:description" content="VisaPdf, VisaPlay, VisaCook, VisaSched, VisaKeep and VisaRelax: six Android apps that work as one. Free, with a once-off Pro.">
+<meta property="og:description" content="VisaPdf, VisaPlay, VisaCook, VisaSched, VisaKeep, VisaRelax and VisaCode: seven Android apps that work as one. Free, with a once-off Pro.">
 <meta property="og:image" content="https://philipvisadev.github.io/img/visapdf.png">
 <meta name="theme-color" content="#24170C">
 <link rel="icon" href="img/visasched.png">
@@ -82,9 +82,10 @@
 .approw li::before{content:"";width:10px;height:10px;margin-top:8px;border-radius:50%;background:var(--gold);box-shadow:0 0 0 4px rgba(255,206,69,.25);flex:none}
 
 /* Pro cards */
-.procards{display:grid;gap:18px}
-@media (min-width:700px){.procards{grid-template-columns:1fr 1fr}}
-@media (min-width:1100px){.procards{grid-template-columns:repeat(4,1fr)}}
+.procards{display:flex;flex-wrap:wrap;justify-content:center;gap:18px}
+.procards>.procard{flex:1 1 100%}
+@media (min-width:700px){.procards>.procard{flex-basis:calc(50% - 9px);max-width:calc(50% - 9px)}}
+@media (min-width:1100px){.procards>.procard{flex-basis:calc(25% - 13.5px);max-width:calc(25% - 13.5px)}}
 .procard{border-radius:24px;padding:22px;background:linear-gradient(170deg,rgba(255,206,69,.14),rgba(255,206,69,.03));border:1px solid rgba(255,206,69,.3);color:var(--cream);display:flex;flex-direction:column}
 .procard header{display:flex;gap:12px;align-items:center;margin-bottom:12px}
 .procard header img{width:46px;height:46px;border-radius:13px}
@@ -128,7 +129,7 @@
 
 <header class="bar"><div class="wrap">
   <a class="brand" href="./" aria-current="page"><span class="dots"><i></i><i></i><i></i><i></i></span><span class="t">Visagie Apps</span></a>
-  <nav aria-label="Apps"><a href="visapdf/"><img src="img/visapdf.png" alt=""><b>VisaPdf</b></a><a href="visaplay/"><img src="img/visaplay.png" alt=""><b>VisaPlay</b></a><a href="visacook/"><img src="img/visacook.png" alt=""><b>VisaCook</b></a><a href="visasched/"><img src="img/visasched.png" alt=""><b>VisaSched</b></a><a href="visakeep/"><img src="img/visakeep.png" alt=""><b>VisaKeep</b></a><a href="visarelax/"><img src="img/visarelax.png" alt=""><b>VisaRelax</b></a></nav>
+  <nav aria-label="Apps"><a href="visapdf/"><img src="img/visapdf.png" alt=""><b>VisaPdf</b></a><a href="visaplay/"><img src="img/visaplay.png" alt=""><b>VisaPlay</b></a><a href="visacook/"><img src="img/visacook.png" alt=""><b>VisaCook</b></a><a href="visasched/"><img src="img/visasched.png" alt=""><b>VisaSched</b></a><a href="visakeep/"><img src="img/visakeep.png" alt=""><b>VisaKeep</b></a><a href="visarelax/"><img src="img/visarelax.png" alt=""><b>VisaRelax</b></a><a href="visacode/"><img src="img/visacode.png" alt=""><b>VisaCode</b></a></nav>
 </div></header>
 
 <main>
@@ -137,8 +138,8 @@
     <div>
       <span class="kicker rv"><span class="live"></span>The Visagie Family of Apps</span>
       <h1 class="rv d1">Small apps.<br><span class="shine">Seriously powerful.</span></h1>
-      <p class="lede rv d2">A PDF office in your pocket. A player that plays everything. A kitchen that plans itself. A phone on autopilot. Dates that never slip. Games for the whole family.
-        Six Android apps that work on their own – and together they feel like magic.</p>
+      <p class="lede rv d2">A PDF office in your pocket. A player that plays everything. A kitchen that plans itself. A phone on autopilot. Dates that never slip. Games for the whole family. Coding lessons with a springbok.
+        Seven Android apps that work on their own – and together they feel like magic.</p>
       <div class="cta-row rv d3"><a class="btn btn-gold" href="visapdf/">✨ See what's new in VisaPdf</a><a class="btn btn-ghost" href="#apps">Meet the family ↓</a></div>
       <div class="chips rv d4"><span class="chip">🔒 Nothing uploaded</span><span class="chip">🆓 Free to try</span><span class="chip">⭐ Pro once-off – no subscription</span><span class="chip">🇿🇦 Made in South Africa</span></div>
     </div>
@@ -146,32 +147,37 @@
     <div class="family rv z d2" id="family">
       <svg class="lines" viewBox="0 0 100 100" aria-hidden="true">
         <circle class="ring" cx="50" cy="50" r="44"/>
-        <path id="p-keep" class="track" d="M50 48 Q59 30 50 12"/>
-        <path id="p-play" class="track" d="M50 48 Q70.4 51.7 86 38"/>
-        <path id="p-cook" class="track" d="M50 48 Q53.4 69.9 72 82"/>
-        <path id="p-pdf" class="track" d="M50 48 Q31.4 60.1 28 82"/>
-        <path id="p-relax" class="track" d="M50 48 Q34.4 34.3 14 38"/>
-        <path class="flow" data-k="keep" d="M50 48 Q59 30 50 12"/>
-        <path class="flow" data-k="play" d="M50 48 Q70.4 51.7 86 38"/>
-        <path class="flow" data-k="cook" d="M50 48 Q53.4 69.9 72 82"/>
-        <path class="flow" data-k="pdf" d="M50 48 Q31.4 60.1 28 82"/>
-        <path class="flow" data-k="relax" d="M50 48 Q34.4 34.3 14 38"/>
+        <path id="p-keep" class="track" d="M50 48 Q48.3 27 31 15"/>
+        <path id="p-play" class="track" d="M50 48 Q67.3 36 69 15"/>
+        <path id="p-cook" class="track" d="M50 48 Q69 57 88 48"/>
+        <path id="p-pdf" class="track" d="M50 48 Q51.7 69 69 81"/>
+        <path id="p-code" class="track" d="M50 48 Q32.7 60 31 81"/>
+        <path id="p-relax" class="track" d="M50 48 Q31 39 12 48"/>
+        <path class="flow" data-k="keep" d="M50 48 Q48.3 27 31 15"/>
+        <path class="flow" data-k="play" d="M50 48 Q67.3 36 69 15"/>
+        <path class="flow" data-k="cook" d="M50 48 Q69 57 88 48"/>
+        <path class="flow" data-k="pdf" d="M50 48 Q51.7 69 69 81"/>
+        <path class="flow" data-k="code" d="M50 48 Q32.7 60 31 81"/>
+        <path class="flow" data-k="relax" d="M50 48 Q31 39 12 48"/>
         <circle class="spark" data-k="keep" r="1.1"><animateMotion dur="2.4s" repeatCount="indefinite"><mpath href="#p-keep"/></animateMotion></circle>
         <circle class="spark" data-k="play" r="1.1"><animateMotion dur="2.2s" repeatCount="indefinite"><mpath href="#p-play"/></animateMotion></circle>
         <circle class="spark" data-k="cook" r="1.1"><animateMotion dur="2.6s" repeatCount="indefinite"><mpath href="#p-cook"/></animateMotion></circle>
         <circle class="spark" data-k="pdf" r="1.1"><animateMotion dur="3s" repeatCount="indefinite"><mpath href="#p-pdf"/></animateMotion></circle>
+        <circle class="spark" data-k="code" r="1.1"><animateMotion dur="2.5s" repeatCount="indefinite"><mpath href="#p-code"/></animateMotion></circle>
         <circle class="spark" data-k="relax" r="1.1"><animateMotion dur="2.8s" repeatCount="indefinite"><mpath href="#p-relax"/></animateMotion></circle>
       </svg>
-      <span class="tag" data-k="keep" style="left:50%;top:29%">Mon 07:30 · what's due</span>
-      <span class="tag" data-k="play" style="left:86%;top:55%">16:00 · radio on</span>
-      <span class="tag" data-k="cook" style="left:72%;top:98%">17:00 · dinner</span>
-      <span class="tag" data-k="pdf" style="left:28%;top:98%">17:30 · paperwork</span>
-      <span class="tag" data-k="relax" style="left:14%;top:55%">20:00 · game night</span>
-      <button class="node sat" data-k="keep" style="left:50%;top:12%"><img src="img/visakeep.png" alt=""><b>VisaKeep</b></button>
-      <button class="node sat" data-k="play" style="left:86%;top:38%"><img src="img/visaplay.png" alt=""><b>VisaPlay</b></button>
-      <button class="node sat" data-k="cook" style="left:72%;top:82%"><img src="img/visacook.png" alt=""><b>VisaCook</b></button>
-      <button class="node sat" data-k="pdf" style="left:28%;top:82%"><img src="img/visapdf.png" alt=""><b>VisaPdf</b></button>
-      <button class="node sat" data-k="relax" style="left:14%;top:38%"><img src="img/visarelax.png" alt=""><b>VisaRelax</b></button>
+      <span class="tag" data-k="keep" style="left:23%;top:30%">Mon 07:30 · what's due</span>
+      <span class="tag" data-k="play" style="left:76%;top:30%">16:00 · radio on</span>
+      <span class="tag" data-k="cook" style="left:88%;top:65%">17:00 · dinner</span>
+      <span class="tag" data-k="pdf" style="left:69%;top:98%">17:30 · paperwork</span>
+      <span class="tag" data-k="code" style="left:31%;top:98%">18:30 · code practice</span>
+      <span class="tag" data-k="relax" style="left:12%;top:65%">20:00 · game night</span>
+      <button class="node sat" data-k="keep" style="left:31%;top:15%"><img src="img/visakeep.png" alt=""><b>VisaKeep</b></button>
+      <button class="node sat" data-k="play" style="left:69%;top:15%"><img src="img/visaplay.png" alt=""><b>VisaPlay</b></button>
+      <button class="node sat" data-k="cook" style="left:88%;top:48%"><img src="img/visacook.png" alt=""><b>VisaCook</b></button>
+      <button class="node sat" data-k="pdf" style="left:69%;top:81%"><img src="img/visapdf.png" alt=""><b>VisaPdf</b></button>
+      <button class="node sat" data-k="code" style="left:31%;top:81%"><img src="img/visacode.png" alt=""><b>VisaCode</b></button>
+      <button class="node sat" data-k="relax" style="left:12%;top:48%"><img src="img/visarelax.png" alt=""><b>VisaRelax</b></button>
       <div class="node hub" style="left:50%;top:52%">
         <span class="halo"><svg class="led" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="46"/></svg>
         <img src="img/visasched.png" alt=""></span><b>VisaSched</b><small>keeps time</small>
@@ -181,8 +187,8 @@
 </section>
 
 <div class="ticker" aria-hidden="true"><div class="run">
-  <span>Photos to PDF</span><span>ID card scan</span><span>Sign &amp; fill PDFs</span><span>Word · Excel · PowerPoint</span><span>Plays MKV, AVI, FLAC</span><span>World radio</span><span>Cast to TV</span><span>Recipes &amp; cocktails</span><span>Grocery list with a budget</span><span>Hands-free Cook mode</span><span>Reminders that read aloud</span><span>“Call Mom at 3 pm”</span>
-  <span>Photos to PDF</span><span>ID card scan</span><span>Sign &amp; fill PDFs</span><span>Word · Excel · PowerPoint</span><span>Plays MKV, AVI, FLAC</span><span>World radio</span><span>Cast to TV</span><span>Recipes &amp; cocktails</span><span>Grocery list with a budget</span><span>Hands-free Cook mode</span><span>Reminders that read aloud</span><span>“Call Mom at 3 pm”</span>
+  <span>Photos to PDF</span><span>ID card scan</span><span>Sign &amp; fill PDFs</span><span>Word · Excel · PowerPoint</span><span>Plays MKV, AVI, FLAC</span><span>World radio</span><span>Cast to TV</span><span>Recipes &amp; cocktails</span><span>Grocery list with a budget</span><span>Hands-free Cook mode</span><span>Reminders that read aloud</span><span>“Call Mom at 3 pm”</span><span>Learn to code with a springbok</span>
+  <span>Photos to PDF</span><span>ID card scan</span><span>Sign &amp; fill PDFs</span><span>Word · Excel · PowerPoint</span><span>Plays MKV, AVI, FLAC</span><span>World radio</span><span>Cast to TV</span><span>Recipes &amp; cocktails</span><span>Grocery list with a budget</span><span>Hands-free Cook mode</span><span>Reminders that read aloud</span><span>“Call Mom at 3 pm”</span><span>Learn to code with a springbok</span>
 </div></div>
 
 <!-- ===== VisaPdf spotlight ===== -->
@@ -281,6 +287,17 @@
         <div class="cta-row"><a class="btn btn-gold" href="visarelax/">Tutorial &amp; Pro →</a><span data-play="visagie.philip.visarelax"><a class="btn btn-play" href="https://play.google.com/store/apps/details?id=visagie.philip.visarelax"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#34A853" d="M3.6 2.3 13.4 12l-9.8 9.7c-.4-.2-.6-.6-.6-1.1V3.4c0-.5.2-.9.6-1.1z"/><path fill="#FBBC04" d="m16.8 8.6-3.4 3.4 3.4 3.4 3.9-2.2c.8-.5.8-1.7 0-2.2z"/><path fill="#4285F4" d="M3.6 21.7 13.4 12l3.4 3.4-11.5 6.5c-.6.3-1.2.2-1.7-.2z"/><path fill="#EA4335" d="M3.6 2.3c.5-.4 1.1-.5 1.7-.2l11.5 6.5-3.4 3.4z"/></svg><span><small>Get it on</small><b>Google Play</b></span></a></span></div>
       </div>
     </article>
+    <article class="approw flip">
+      <div class="ph rv r"><div class="phone tilt"><div class="scr" data-cycle="2800">
+        <img src="shots/visacode/s1.webp" alt="VisaCode lessons with the springbok" class="on" loading="lazy" width="480" height="960"><img src="shots/visacode/s2.webp" alt="" loading="lazy" width="480" height="960"><img src="shots/visacode/s3.webp" alt="" loading="lazy" width="480" height="960"><img src="shots/visacode/s4.webp" alt="" loading="lazy" width="480" height="960">
+      </div><div class="glare"></div></div></div>
+      <div class="rv l">
+        <header><img src="img/visacode.png" alt=""><div><h3>VisaCode</h3><div class="line">Learn to code with a springbok</div></div></header>
+        <p class="big">Type real Delphi code and your springbok acts it out – live, while you type. Made for school learners and anyone starting out.</p>
+        <ul><li>20 lessons that take your hand – 1 to 10 are free</li><li>Raise your own springbok: practise to feed him, train him and keep him smart</li><li>Exam Coach for IT theory, scan &amp; trace code from a photo <span class="pro-tag">Pro</span></li></ul>
+        <div class="cta-row"><a class="btn btn-gold" href="visacode/">Tutorial &amp; Pro →</a><span data-play="visagie.philip.visacode"><a class="btn btn-play" href="https://play.google.com/store/apps/details?id=visagie.philip.visacode"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#34A853" d="M3.6 2.3 13.4 12l-9.8 9.7c-.4-.2-.6-.6-.6-1.1V3.4c0-.5.2-.9.6-1.1z"/><path fill="#FBBC04" d="m16.8 8.6-3.4 3.4 3.4 3.4 3.9-2.2c.8-.5.8-1.7 0-2.2z"/><path fill="#4285F4" d="M3.6 21.7 13.4 12l3.4 3.4-11.5 6.5c-.6.3-1.2.2-1.7-.2z"/><path fill="#EA4335" d="M3.6 2.3c.5-.4 1.1-.5 1.7-.2l11.5 6.5-3.4 3.4z"/></svg><span><small>Get it on</small><b>Google Play</b></span></a></span></div>
+      </div>
+    </article>
   </div>
 </section>
 
@@ -296,6 +313,7 @@
         <li class="rv d2"><time>10:00</time><img src="img/visapdf.png" alt="VisaPdf"><div class="what"><b>Sign the lease</b><span>Open the PDF from WhatsApp in VisaPdf, sign with your finger, send it back.</span></div></li>
         <li class="rv d3"><time>16:00</time><img src="img/visaplay.png" alt="VisaPlay"><div class="what"><b>Radio on <span class="pro-tag">Pro</span></b><span>Your favourite station starts by itself.</span></div></li>
         <li class="rv d4"><time>17:00</time><img src="img/visacook.png" alt="VisaCook"><div class="what"><b>What's for dinner? <span class="pro-tag">Pro</span></b><span>VisaCook opens tonight's dinner from your plan.</span></div></li>
+        <li class="rv d4"><time>18:30</time><img src="img/visacode.png" alt="VisaCode"><div class="what"><b>Code practice</b><span>VisaSched opens today's lesson in VisaCode – 10 minutes keeps the springbok fed.</span></div></li>
         <li class="rv d4"><time>20:00</time><img src="img/visarelax.png" alt="VisaRelax"><div class="what"><b>Friday is chess night</b><span>VisaSched opens Chess in VisaRelax – the board is ready.</span></div></li>
         <li class="rv d5"><time>21:30</time><img src="img/visasched.png" alt="VisaSched"><div class="what"><b>Bedtime</b><span>Charger in – VisaSched switches the phone to vibrate.</span></div></li>
       </ol>
@@ -305,6 +323,7 @@
           <button data-k="play" aria-pressed="true">Radio at 4</button>
           <button data-k="cook" aria-pressed="false">Dinner at 5</button>
           <button data-k="pdf" aria-pressed="false">PDF after work</button>
+          <button data-k="code" aria-pressed="false">Code practice</button>
           <button data-k="relax" aria-pressed="false">Game night</button>
         </div>
         <div class="rule">
@@ -330,6 +349,7 @@
       <div class="procard rv d4" data-led><header><img src="img/visasched.png" alt=""><h3>VisaSched Pro</h3></header><ul><li>Unlimited automations</li><li>Messages read aloud</li><li>Calendar &amp; shake triggers</li><li>Do Not Disturb &amp; loud alarm</li></ul><a href="visasched/#pro">Free vs Pro →</a></div>
       <div class="procard rv d1" data-led><header><img src="img/visakeep.png" alt=""><h3>VisaKeep Pro</h3></header><ul><li>Unlimited items, lists &amp; cars</li><li>Repeats every week, month, year</li><li>Reads the date from the photo</li><li>Budget history &amp; Excel export</li></ul><a href="visakeep/#pro">Free vs Pro →</a></div>
       <div class="procard rv d2" data-led><header><img src="img/visarelax.png" alt=""><h3>VisaRelax Pro</h3></header><ul><li>Hard level in every game</li><li>Bonus games</li><li>10 hearts, faster refill</li><li>Unlimited hints &amp; undo</li></ul><a href="visarelax/#pro">Free vs Pro →</a></div>
+      <div class="procard rv d3" data-led><header><img src="img/visacode.png" alt=""><h3>VisaCode Pro</h3></header><ul><li>Lessons 11–20: loops, procedures, functions</li><li>All Exam Coach topics</li><li>Hex solvers</li><li>Scan &amp; trace code from a photo</li></ul><a href="visacode/#pro">Free vs Pro →</a></div>
     </div>
   </div>
 </section>
@@ -345,7 +365,7 @@
 <section class="light">
   <div class="wrap">
     <div class="facts">
-      <div class="fact rv d1"><b>Nothing uploaded</b><span>Your documents, videos, recipes and reminders stay on your phone. No accounts, no sign-up.</span></div>
+      <div class="fact rv d1"><b>Nothing uploaded</b><span>Your documents, videos, recipes, reminders and code stay on your phone. No accounts, no sign-up.</span></div>
       <div class="fact rv d2"><b>You stay in charge</b><span>Every app works on its own. VisaSched only opens an app when you made the rule – it never deletes or sends anything for you.</span></div>
       <div class="fact rv d3"><b>Made in South Africa</b><span>Built by a small team and tested by real people on real phones, tablets and car radios.</span></div>
     </div>
@@ -355,7 +375,7 @@
 
 <footer id="contact"><div class="wrap"><div class="cols">
   <div><h4>Visagie Apps</h4><p>Simple, powerful Android apps<br>by the Visagie Apps team, South Africa.</p></div>
-  <div><h4>Tutorials</h4><p><a href="visapdf/">VisaPdf</a></p><p><a href="visaplay/">VisaPlay</a></p><p><a href="visacook/">VisaCook</a></p><p><a href="visasched/">VisaSched</a></p><p><a href="visakeep/">VisaKeep</a></p><p><a href="visarelax/">VisaRelax</a></p></div>
+  <div><h4>Tutorials</h4><p><a href="visapdf/">VisaPdf</a></p><p><a href="visaplay/">VisaPlay</a></p><p><a href="visacook/">VisaCook</a></p><p><a href="visasched/">VisaSched</a></p><p><a href="visakeep/">VisaKeep</a></p><p><a href="visarelax/">VisaRelax</a></p><p><a href="visacode/">VisaCode</a></p></div>
   <div><h4>Privacy</h4><p id="privacy"><a href="visasched/privacy.html">VisaSched privacy policy</a><br><a href="visaplay/privacy.html">VisaPlay privacy policy</a><br><a href="visacook/privacy.html">VisaCook privacy policy</a><br><a href="visapdf/privacy.html">VisaPdf privacy policy</a></p></div>
   <div><h4>Contact</h4><p><a href="mailto:philip.visadev@gmail.com">philip.visadev@gmail.com</a></p></div>
 </div><p class="made">Made in South Africa · Google Play and the Google Play logo are trademarks of Google LLC.</p></div></footer>
@@ -371,6 +391,8 @@ const STORIES = {
          say:"Make a PDF after work", note:"Free in both apps." },
   keep:{ when:"Mondays at <strong>07:30</strong>", act:"VisaSched opens <strong>what's due this week</strong> in VisaKeep.",
          say:"What's due this week", note:"Tuesdays it can open your shopping list too. Free in both apps." },
+  code:{ when:"Weekdays at <strong>18:30</strong>", act:"VisaSched opens <strong>today's lesson</strong> in VisaCode – a little practice every day.",
+         say:"Code practice at half past 6", note:"Practice keeps your springbok fed and your streak going. Lessons 1–10 are free." },
   relax:{ when:"Fridays at <strong>20:00</strong>", act:"VisaSched opens <strong>Chess</strong> in VisaRelax – it's chess night.",
          say:"Chess on Friday nights", note:"Pick a game for every night of the week. Free in both apps." }
 };
@@ -398,8 +420,8 @@ fetch("apps.json", { cache: "no-cache" }).then(r => r.json()).then(data => {
   document.getElementById("cards").innerHTML = '<p>Our apps are on <a href="https://play.google.com/store/apps/dev?id=5667284812696899656">Google Play</a>.</p>';
 });
 
-/* ---- the family diagram + story card: cycles through the 5 examples until the visitor picks one ---- */
-const order = ["keep","play","cook","pdf","relax"];
+/* ---- the family diagram + story card: cycles through the 6 examples until the visitor picks one ---- */
+const order = ["keep","play","cook","pdf","code","relax"];
 let cur = 0, timer = null;
 function show(k){
   document.querySelectorAll("#family [data-k]").forEach(el => el.classList.toggle("on", el.dataset.k === k));
