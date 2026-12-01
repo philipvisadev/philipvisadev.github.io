@@ -109,6 +109,23 @@
       "privacy": true,
       "isNew": true,
       "order": 6
+    },
+    {
+      "id": "visagie.philip.visacode",
+      "name": "VisaCode",
+      "tagline": "Learn to code with a springbok",
+      "about": "Type real Delphi code and your springbok acts it out – lessons, Exam Coach and a springbok that grows as you learn.",
+      "points": [
+        "Type code – the springbok runs it, live",
+        "Raise your own springbok with everything you learn",
+        "Exam Coach: IT theory you answer with a tap"
+      ],
+      "category": "Education",
+      "icon": "img/visacode.png",
+      "live": false,
+      "privacy": true,
+      "isNew": true,
+      "order": 7
     }
   ]
 }

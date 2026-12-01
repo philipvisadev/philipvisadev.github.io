@@ -17,6 +17,7 @@ const NAV = [
   { slug: "visasched", name: "VisaSched", line: "Your phone on autopilot" },
   { slug: "visakeep", name: "VisaKeep", line: "Your home admin, sorted" },
   { slug: "visarelax", name: "VisaRelax", line: "22 family games" },
+  { slug: "visacode", name: "VisaCode", line: "Learn to code with a springbok" },
 ];
 
 const esc = s => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
