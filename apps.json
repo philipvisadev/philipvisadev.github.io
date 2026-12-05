@@ -54,7 +54,7 @@
       ],
       "category": "Food & drink",
       "icon": "img/visacook.png",
-      "live": false,
+      "live": true,
       "privacy": true,
       "order": 3
     },
