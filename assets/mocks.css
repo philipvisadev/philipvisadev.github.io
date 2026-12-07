@@ -127,3 +127,14 @@
 .m-lock .dots i:nth-child(2){animation-delay:.15s}.m-lock .dots i:nth-child(3){animation-delay:.3s}.m-lock .dots i:nth-child(4){animation-delay:.45s}.m-lock .dots i:nth-child(5){animation-delay:.6s}
 @keyframes shackle{0%,35%{transform:translateY(-12px)}50%,100%{transform:none}}
 @keyframes pw{0%,5%{opacity:0;transform:scale(0)}12%,100%{opacity:1;transform:none}}
+
+/* ---- Translate: the page's words come back in your language ---- */
+.m-tr .langs{position:absolute;left:14px;right:14px;top:44px;display:flex;align-items:center;gap:6px;z-index:2}
+.m-tr .langs b{flex:1;background:#fffdf8;border:1.5px solid var(--gold);border-radius:10px;font-size:10px;font-weight:800;padding:4px 7px;color:var(--ink);white-space:nowrap;overflow:hidden}
+.m-tr .langs i{font-style:normal;color:var(--cream);font-weight:800}
+.m-tr .src{left:14px;right:14px;top:78px;height:62px;padding:8px 10px}
+.m-tr .out{left:14px;right:14px;top:150px;bottom:14px;padding:10px;border-top:3px solid var(--gold);animation:trin 5s cubic-bezier(.3,.8,.3,1) infinite}
+.m-tr .out .ln{background:#9cc9b2}
+.m-tr .out .ln:first-child{background:var(--emerald);height:6px}
+@keyframes trin{0%,18%{opacity:0;transform:translateY(16px)}30%,88%{opacity:1;transform:none}100%{opacity:0}}
+@media (prefers-reduced-motion:reduce){.m-tr .out{animation:none}}
