@@ -5,7 +5,7 @@
   "_prices": "PRICES – change here only. sale = a real, dated launch price (see _sale). pro = Pro price shown on the website (set the SAME price in Play Console → the app → Monetize → In-app products; the apps show Play's own price). An app can override with its own pro. business = price per person on /business/ by number of people [from, rand each]; app:false on an app hides it there.",
   "pro": { "zar": "R99.99", "usd": "$4.99" },
   "_sale": "LAUNCH SALE – only while it is TRUE: Play Console must really charge the sale price until the 'until' date (inclusive), then the normal pro price. After that date the website goes back to the normal price by itself. No sale: delete the sale line.",
-  "sale": { "zar": "R49.99", "usd": "$2.99", "until": "2026-12-31", "name": "Launch price" },
+  "sale": { "zar": "R49.99", "usd": "$2.99", "until": "2027-01-31", "name": "Launch price" },
   "business": { "app": [[5, 79], [50, 69], [200, 49]], "pass": [[5, 249], [50, 199], [200, 149]] },
   "apps": [
     {
