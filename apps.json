@@ -21,7 +21,7 @@
       "category": "Everyday",
       "icon": "img/visasched.png",
       "hub": true,
-      "live": false,
+      "live": true,
       "privacy": true,
       "isNew": true,
       "order": 1
