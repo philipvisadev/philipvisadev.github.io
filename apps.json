@@ -127,6 +127,24 @@
       "privacy": true,
       "isNew": true,
       "order": 7
+    },
+    {
+      "id": "visagie.philip.visakids",
+      "name": "VisaKids",
+      "tagline": "Maths & spelling with a springbok",
+      "about": "A 5-minute daily practice for Grade RR to Grade 3: maths with fruit pictures first, every word spoken, spelling, typing with a shark, missions and stickers.",
+      "points": [
+        "Maths with pictures first, numbers later",
+        "Every word spoken in a friendly voice",
+        "Spelling, shapes and typing with a shark",
+        "Missions and a sticker album to work for"
+      ],
+      "category": "Education",
+      "icon": "img/visakids.png",
+      "live": false,
+      "privacy": true,
+      "isNew": true,
+      "order": 8
     }
   ]
 }
