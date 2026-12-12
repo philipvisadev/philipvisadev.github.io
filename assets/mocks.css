@@ -138,3 +138,33 @@
 .m-tr .out .ln:first-child{background:var(--emerald);height:6px}
 @keyframes trin{0%,18%{opacity:0;transform:translateY(16px)}30%,88%{opacity:1;transform:none}100%{opacity:0}}
 @media (prefers-reduced-motion:reduce){.m-tr .out{animation:none}}
+/* Fill in: gold boxes on the writing lines, the active one green, words appear (VisaPdf, 12 Dec 2026) */
+.m-fill .page{left:18px;right:18px;top:44px;bottom:16px;padding:12px 12px}
+.m-fill .page h5{margin:0 0 8px;font:900 10px/1 var(--body);letter-spacing:.04em;color:var(--espresso)}
+.m-fill .row{position:relative;display:flex;align-items:flex-end;gap:6px;height:24px;margin:2px 0;font-size:9px;font-weight:800;color:#5a4632}
+.m-fill .row span{white-space:nowrap}
+.m-fill .row u{position:relative;flex:1;height:18px;border-bottom:1.5px solid #2B1A0C;text-decoration:none}
+.m-fill .row u::before{content:"";position:absolute;inset:0 0 -2px;border:1px solid rgba(214,160,30,.85);background:rgba(255,206,69,.16);border-radius:3px}
+.m-fill .row u em{font-style:normal;position:absolute;left:4px;bottom:1px;font:700 10px/1 var(--body);color:#1a2a5c;white-space:nowrap;overflow:hidden;width:0}
+.m-fill .r1 u::before{animation:act1 9s infinite}.m-fill .r1 u em{animation:type 9s infinite}
+.m-fill .r2 u::before{animation:act2 9s infinite}.m-fill .r2 u em{animation:type2 9s infinite}
+.m-fill .r3 u::before{animation:act3 9s infinite}.m-fill .r3 u em{animation:type3 9s infinite}
+.m-fill .next{position:absolute;right:12px;bottom:10px;z-index:3;background:var(--gold);color:var(--espresso);font-weight:900;font-size:11px;border-radius:999px;padding:5px 11px;box-shadow:0 6px 14px rgba(0,0,0,.25)}
+@keyframes type{0%,4%{width:0}22%,96%{width:86px}100%{width:0}}
+@keyframes type2{0%,32%{width:0}50%,96%{width:92px}100%{width:0}}
+@keyframes type3{0%,60%{width:0}76%,96%{width:60px}100%{width:0}}
+@keyframes act1{0%,28%{border-color:#14874f;background:rgba(20,135,79,.14)}30%,100%{border-color:transparent;background:transparent}}
+@keyframes act2{0%,28%{}30%,56%{border-color:#14874f;background:rgba(20,135,79,.14)}58%,100%{border-color:transparent;background:transparent}}
+@keyframes act3{0%,56%{}58%,84%{border-color:#14874f;background:rgba(20,135,79,.14)}86%,100%{border-color:transparent;background:transparent}}
+/* Booklet: pages slide onto a sheet, the sheet folds in the middle */
+.m-book .sheet{position:absolute;left:50%;top:70px;width:200px;height:132px;margin-left:-100px;display:flex;perspective:500px}
+.m-book .half{position:relative;flex:1;background:#fffdf8;border:1px solid #e6d9c4;box-shadow:0 10px 24px rgba(60,25,5,.3);padding:10px 8px;font-size:9px;font-weight:900;color:var(--espresso)}
+.m-book .half.l{border-radius:4px 0 0 4px}
+.m-book .half.r{border-radius:0 4px 4px 0;transform-origin:left center;animation:fold 7s infinite}
+.m-book .half small{display:block;font-size:8px;color:#8a7258;margin-bottom:6px}
+.m-book .cover{background:linear-gradient(160deg,var(--emerald),var(--emerald-deep));color:var(--cream)}
+.m-book .cover small{color:var(--gold)}
+.m-book .fold{position:absolute;left:50%;top:62px;bottom:20px;border-left:1.5px dashed rgba(255,255,255,.55)}
+.m-book .note{position:absolute;left:14px;right:14px;bottom:14px;text-align:center;font-size:10px;font-weight:800;color:var(--sand)}
+@keyframes fold{0%,45%{transform:none}65%,85%{transform:rotateY(-170deg)}100%{transform:none}}
+@media (prefers-reduced-motion:reduce){.m-fill *,.m-book *{animation:none!important}.m-fill .row u em{font-style:normal;width:80px}}

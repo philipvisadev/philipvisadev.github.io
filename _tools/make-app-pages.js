@@ -1,9 +1,8 @@
 // Builds every app's feature + tutorial page: _tools/pages/<slug>.js  →  <slug>/index.html
 // Usage (from the _website folder):  node _tools/make-app-pages.js          (all apps)
 //                                     node _tools/make-app-pages.js visapdf  (one app)
-// ⚠️ (8 Dec 2026) visapdf/index.html has newer hand-made parts (Translate, 10 superpowers) that are NOT in pages/visapdf.js –
-//    running this for all apps throws them away. Build ONE app at a time (node _tools/make-app-pages.js <slug>); to add a
-//    new app to every page's menu, add it to NAV and patch the other pages' <nav> + "The family" footer instead.
+// (12 Dec 2026) pages/visapdf.js is up to date again (Translate, Fill in, Booklet …) – safe to rebuild. Other app pages may
+//    still have hand-made parts: build ONE app at a time (node _tools/make-app-pages.js <slug>) and check the diff.
 // New app: copy a file in _tools/pages/, change the words + screenshots (shots/<slug>/), add it to NAV below, run this.
 // Folders starting with "_" are not published by GitHub Pages. Never touches <slug>/privacy.html.
 const fs = require("fs"), path = require("path");
