@@ -12,9 +12,12 @@
   "_sale": "LAUNCH SALE – only while it is TRUE: Play Console must really charge the sale price until the 'until' date (inclusive), then the normal pro price. After that date the website goes back to the normal price by itself. No sale: delete the sale line.",
   "sale": { "zar": "R49.99", "usd": "$2.99", "until": "2027-01-31", "name": "Launch price" },
   "business": { "app": [[5, 79], [50, 69], [200, 49]], "pass": [[5, 249], [50, 199], [200, 149]] },
+  "_groups": "The buttons on the website's main screen, in this order. New app: give it a group and a short line (2-4 words) and it appears there by itself.",
+  "groups": [{ "id": "day", "name": "My day" }, { "id": "tools", "name": "My tools" }, { "id": "learn", "name": "Learn and play" }],
   "apps": [
     {
       "id": "visagie.philip.visasched",
+      "group": "day", "short": "Phone on autopilot",
       "name": "VisaSched",
       "tagline": "Smart reminders – the one that keeps time",
       "about": "Reminders that read themselves out loud and start the other Visa apps at the right moment.",
@@ -35,6 +38,7 @@
     },
     {
       "id": "visagie.philip.visaplay",
+      "group": "tools", "short": "Music, video, radio",
       "name": "VisaPlay",
       "tagline": "Video & music player + internet radio",
       "about": "Plays almost any video or music file – MKV, AVI, FLAC – plus radio from around the world.",
@@ -53,6 +57,7 @@
     },
     {
       "id": "visagie.philip.visacook",
+      "group": "tools", "short": "Recipes and cocktails",
       "name": "VisaCook",
       "tagline": "Recipes & cocktails",
       "about": "Food and cocktail recipes, a servings calculator and a grocery list with a budget.",
@@ -71,6 +76,7 @@
     },
     {
       "id": "visagie.philip.visapdf",
+      "group": "tools", "short": "Your PDF office",
       "name": "VisaPdf",
       "tagline": "Photo to PDF",
       "about": "Turn photos and camera shots into one tidy PDF and send it to WhatsApp or email.",
@@ -89,6 +95,7 @@
     },
     {
       "id": "visagie.philip.visakeep",
+      "group": "day", "short": "Dates, lists, car",
       "name": "VisaKeep",
       "tagline": "Your home admin, sorted",
       "about": "Never miss a licence disc, warranty or birthday – plus shopping lists, a monthly budget and a car logbook.",
@@ -108,6 +115,7 @@
     },
     {
       "id": "visagie.philip.visarelax",
+      "group": "learn", "short": "Family games",
       "pro": { "zar": "R49.99", "usd": "$2.99" },
       "business": false,
       "name": "VisaRelax",
@@ -129,6 +137,7 @@
     },
     {
       "id": "visagie.philip.visacode",
+      "group": "learn", "short": "Learn to code",
       "name": "VisaCode",
       "tagline": "Learn to code with a springbok",
       "about": "Learn Python, Java, JavaScript or Delphi – type real code and your springbok acts it out, with Exam Coach and a springbok that grows as you learn.",
@@ -149,6 +158,7 @@
     },
     {
       "id": "visagie.philip.visakids",
+      "group": "learn", "short": "Maths and spelling",
       "name": "VisaKids",
       "tagline": "Maths & spelling with a springbok",
       "about": "A 5-minute daily practice for Grade RR to Grade 3: maths with fruit pictures first, every word spoken, spelling, typing with a shark, missions and stickers.",
@@ -169,6 +179,7 @@
     },
     {
       "id": "visagie.philip.visareport",
+      "group": "day", "short": "What happens near you",
       "business": false,
       "page": false,
       "name": "VisaReport",
@@ -189,6 +200,7 @@
     },
     {
       "id": "visagie.philip.visasense",
+      "group": "tools", "short": "Test your phone",
       "business": false,
       "page": false,
       "name": "VisaSense",
@@ -200,7 +212,7 @@
         "Battery, Wi-Fi signal and all the specs in plain words"
       ],
       "category": "Tools",
-      "icon": "img/visasense.png",
+      "icon": "img/visasense.png?v=2",
       "live": false,
       "privacy": true,
       "isNew": true,

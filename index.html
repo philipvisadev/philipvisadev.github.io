@@ -17,29 +17,63 @@
 <link rel="stylesheet" href="assets/mocks.css?v=20261212">
 <script>document.documentElement.classList.add("js")</script>
 <style>
-/* ---------- the family diagram (home only) ---------- */
-.family{position:relative;width:100%;max-width:560px;aspect-ratio:1;margin:0 auto}
-.family svg.lines{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
-.lines .track{fill:none;stroke:rgba(255,206,69,.22);stroke-width:.5}
-.lines .flow{fill:none;stroke:var(--gold);stroke-width:.55;stroke-linecap:round;stroke-dasharray:.2 2.2;opacity:.45;animation:flow 1.6s linear infinite;transition:opacity .4s,stroke-width .4s}
-.lines .flow.on{opacity:1;stroke-width:.9}
-@keyframes flow{to{stroke-dashoffset:-2.4}}
-.lines .spark{fill:var(--gold-bright);opacity:.5;transition:opacity .4s}.lines .spark.on{opacity:1}
-.lines .ring{fill:none;stroke:rgba(255,206,69,.12);stroke-width:.35;stroke-dasharray:1 1.6}
-.node{position:absolute;transform:translate(-50%,-50%);text-decoration:none;border:0;padding:0;background:none;cursor:pointer;color:var(--cream);font:inherit;text-align:center}
-.node img{width:100%;border-radius:23%;box-shadow:0 10px 30px rgba(0,0,0,.45);transition:transform .35s,box-shadow .35s}
-.node b{display:block;margin-top:8px;font-weight:800;font-size:clamp(12px,1.8vw,16px);letter-spacing:.02em}
-.node:hover img,.node.on img{transform:scale(1.06);box-shadow:0 0 0 3px var(--gold),0 0 36px rgba(255,206,69,.55),0 10px 30px rgba(0,0,0,.45)}
-.sat{width:15%}.hub{width:22%}
-.hub .halo{position:relative;display:block}
-.hub .led{position:absolute;inset:-15%;width:130%;height:130%;pointer-events:none}
-.hub .led circle{fill:none;stroke:var(--gold);stroke-width:2.2;stroke-linecap:round;stroke-dasharray:0 9.2;animation:spin 14s linear infinite;transform-origin:50% 50%;filter:drop-shadow(0 0 2px var(--gold))}
-.hub b{margin-top:18%;font-size:clamp(14px,2.2vw,19px);color:var(--gold)}
-.hub small{display:block;color:var(--sand);font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
-.tag{position:absolute;transform:translate(-50%,-50%);background:rgba(36,23,12,.85);border:1px solid rgba(255,206,69,.35);color:var(--gold-bright);
-  font-weight:800;font-size:13px;padding:5px 11px;border-radius:999px;white-space:nowrap;pointer-events:none;transition:background .4s,color .4s,border-color .4s}
-.tag.on{background:var(--gold);color:var(--espresso);border-color:var(--gold)}
-@media (max-width:560px){.tag{display:none}}
+/* ---------- main screen: app groups (home only). Groups and apps come from apps.json ---------- */
+.hero-grid{grid-template-areas:"head" "fam" "more";row-gap:26px}
+.hero-head{grid-area:head;min-width:0}.hero-more{grid-area:more;min-width:0}.groups{grid-area:fam;min-width:0}
+@media (min-width:960px){.hero-grid{grid-template-areas:"head fam" "more fam";grid-template-rows:auto 1fr}.hero-head{align-self:end}.hero-more{align-self:start}.groups{align-self:center}}
+.groups h2{font-size:clamp(22px,2.6vw,30px);color:var(--cream);margin:0 0 28px}
+.gtabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.gtab{position:relative;font:inherit;color:var(--cream);cursor:pointer;border:0;border-radius:24px;padding:18px 8px 14px;min-width:0;
+  background:linear-gradient(180deg,#17914b,var(--emerald-deep) 70%);box-shadow:inset 0 2px 0 rgba(255,255,255,.28),inset 0 -5px 0 rgba(0,0,0,.28),0 12px 26px rgba(0,0,0,.4);transition:transform .25s,background .25s}
+.gtab:hover{transform:translateY(-3px)}
+.gtab:focus-visible{outline:3px solid var(--cream);outline-offset:6px}
+.gtab[aria-selected=true]{color:var(--espresso);background:linear-gradient(180deg,var(--gold-bright),var(--gold-deep));transform:translateY(-3px)}
+.gtab .led{position:absolute;inset:-7px;width:calc(100% + 14px);height:calc(100% + 14px);overflow:visible;pointer-events:none;opacity:0}
+.gtab .led rect{x:1px;y:1px;width:calc(100% - 2px);height:calc(100% - 2px);fill:none;stroke:var(--gold);stroke-width:4;stroke-linecap:round;stroke-dasharray:0 12;animation:gled .9s linear infinite}
+.gtab[aria-selected=true] .led{opacity:1}
+@keyframes gled{to{stroke-dashoffset:-12}}
+.gtab .minis{display:grid;grid-template-columns:repeat(2,34px);gap:6px;justify-content:center;height:74px;align-content:center}
+.gtab .minis img{width:34px;height:34px;border-radius:9px;box-shadow:0 4px 9px rgba(0,0,0,.4)}
+.gtab .minis img:nth-child(3):last-child{grid-column:1/-1;justify-self:center}
+.gtab b{display:block;margin-top:10px;font-weight:900;font-size:17px;line-height:1.15}
+.gtab .num{position:absolute;top:-9px;right:-7px;z-index:1;min-width:27px;height:27px;padding:0 6px;border-radius:99px;background:var(--gold);color:var(--espresso);font-weight:900;font-size:14px;line-height:27px;box-shadow:0 3px 8px rgba(0,0,0,.4)}
+.gpanels{display:grid;margin-top:24px}
+.gpanel{grid-area:1/1;visibility:hidden;opacity:0;transform:translateY(10px);transition:opacity .3s,transform .3s;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;align-content:start}
+.gpanel.on{visibility:visible;opacity:1;transform:none}
+.gapp{position:relative;display:flex;align-items:center;gap:13px;padding:12px;border-radius:20px;text-decoration:none;color:var(--cream);background:rgba(255,247,232,.08);border:1px solid rgba(255,206,69,.28);transition:transform .25s,border-color .25s,background .25s}
+.gapp:last-child:nth-child(odd){grid-column:1/-1}
+.gapp:hover,.gapp:focus-visible{transform:translateY(-3px);border-color:var(--gold);background:rgba(255,206,69,.14)}
+.gapp img{width:60px;height:60px;flex:none;border-radius:15px;box-shadow:0 8px 18px rgba(0,0,0,.45)}
+.gapp span{min-width:0}.gapp b{display:block;font-weight:900;font-size:17px;line-height:1.2}
+.gapp small{display:block;font-size:14px;line-height:1.25;color:var(--sand);margin-top:3px}
+.gapp i{position:absolute;top:-8px;right:10px;font-style:normal;font-weight:900;font-size:11px;padding:2px 9px;border-radius:99px;background:var(--burnt);color:#fff}
+@media (max-width:560px){.gtabs{gap:11px}.gtab{padding:14px 4px 12px;border-radius:20px}.gtab b{font-size:15px}.gtab .minis{grid-template-columns:repeat(2,28px);height:62px}.gtab .minis img{width:28px;height:28px}
+  .gpanel{gap:14px 10px}.gapp{flex-direction:column;text-align:center;gap:8px;padding:14px 6px 12px}.gapp b{font-size:16px}.gapp small{font-size:13px}}
+
+/* ---- the floating islands (assets/world.js). Without WebGL the plain tiles above stay ---- */
+#world,.gstage,.gname{display:none}
+.world #world{display:block;position:absolute;inset:0;width:100%;height:100%;z-index:-2}
+.world .glow,.world .ledgrid,.hero.world::after{display:none}
+.world .gstage{display:block;grid-area:stage;position:relative;touch-action:pan-y;height:min(88vw,390px);margin:-34px 0 -30px;user-select:none;-webkit-user-select:none}
+.world .gname{display:block;position:absolute;z-index:2;transform:translate(-50%,26px);padding:4px 12px;border-radius:99px;background:var(--gold);color:var(--espresso);font-weight:900;font-size:15px;pointer-events:none;opacity:0;transition:opacity .15s}
+.world .gname.on{opacity:1}
+.hero.world{padding:44px 0 60px}
+.world .hero-grid{grid-template-areas:"head" "stage" "fam" "more";row-gap:22px}
+.world h1,.world .groups h2{text-shadow:0 2px 24px rgba(10,8,6,.75)}.world h1 .shine{text-shadow:none}
+.world .groups h2{margin-bottom:20px}
+.world .gtab{padding:15px 6px 14px;border-radius:99px;background:rgba(16,13,10,.62);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--c) 65%,transparent),inset 0 1px 14px color-mix(in srgb,var(--c) 28%,transparent),0 8px 26px rgba(0,0,0,.35)}
+.world .gtab[aria-selected=true]{background:linear-gradient(180deg,var(--gold-bright),var(--gold-deep));box-shadow:inset 0 2px 0 rgba(255,255,255,.55),0 0 38px color-mix(in srgb,var(--c) 70%,transparent)}
+.world .gtab .minis{display:none}.world .gtab b{margin:0}
+.world .gpanels{margin-top:20px}
+.world .gpanel{transform:translateY(22px) scale(.97)}.world .gpanel.on{transform:none}
+.world .gapp{background:linear-gradient(135deg,rgba(255,246,226,.13),rgba(20,16,11,.45) 60%,color-mix(in srgb,var(--c) 14%,transparent));-webkit-backdrop-filter:blur(16px) saturate(1.3);backdrop-filter:blur(16px) saturate(1.3);border-color:rgba(242,189,75,.38);box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 12px 32px rgba(0,0,0,.32)}
+.world .gapp:hover,.world .gapp:focus-visible{border-color:var(--gold);box-shadow:inset 0 1px 0 rgba(255,255,255,.4),0 0 34px color-mix(in srgb,var(--c) 60%,transparent)}
+.world .gapp small{color:#fff3dc}
+.world .chip{background:rgba(20,16,10,.5)}
+@media (min-width:960px){.hero.world{padding:52px 0 64px}.world .hero-grid{grid-template-columns:minmax(0,1fr) minmax(0,1.12fr);grid-template-areas:"head stage" "fam stage" "more stage";grid-template-rows:auto auto auto;column-gap:20px}
+  .world .gstage{height:690px;align-self:start;margin:-20px -40px -20px 0}.world .hero-head,.world .groups,.world .hero-more{align-self:start}.world h1{font-size:clamp(44px,5.2vw,68px)}}
+@media (max-width:560px){.world h1{font-size:38px}.world .gtabs{gap:8px}.world .gtab b{font-size:14px;white-space:nowrap;letter-spacing:-.01em}}
+@media (prefers-reduced-motion:reduce){.world .gname{transition:none}}
 
 /* story card */
 .story{background:linear-gradient(160deg,var(--espresso-light),#2a1b0d);color:var(--cream);border:1px solid rgba(255,206,69,.25);border-radius:26px;padding:26px;box-shadow:0 20px 50px rgba(0,0,0,.35)}
@@ -124,7 +158,7 @@
 .fact{border-top:3px solid var(--gold-deep);padding-top:14px}
 .fact b{display:block;font-family:var(--head);font-size:22px;color:var(--emerald-deep);margin-bottom:4px}
 .fact span{color:var(--ink-muted)}
-@media (prefers-reduced-motion:reduce){.lines .flow,.hub .led circle{animation:none}}
+@media (prefers-reduced-motion:reduce){.gtab .led rect{animation:none}.gtab,.gpanel,.gapp{transition:none}}
 /* 10 apps in the top row: all visible with a mouse. Wide = icon + name, narrower = icons only */
 @media (min-width:621px){.bar nav{gap:0;mask-image:none;-webkit-mask-image:none}.bar nav a{font-size:13px;padding:7px 5px;gap:5px}}
 @media (min-width:621px) and (max-width:1199px){.bar nav a b{display:none}.bar nav a img{width:30px;height:30px;border-radius:8px}}
@@ -134,63 +168,30 @@
 
 <header class="bar"><div class="wrap">
   <a class="brand" href="./" aria-current="page"><span class="dots"><i></i><i></i><i></i><i></i></span><span class="t">Visagie Apps</span></a>
-  <nav aria-label="Apps"><a href="visapdf/"><img src="img/visapdf.png" alt=""><b>VisaPdf</b></a><a href="visaplay/"><img src="img/visaplay.png" alt=""><b>VisaPlay</b></a><a href="visacook/"><img src="img/visacook.png" alt=""><b>VisaCook</b></a><a href="visasched/"><img src="img/visasched.png" alt=""><b>VisaSched</b></a><a href="visakeep/"><img src="img/visakeep.png" alt=""><b>VisaKeep</b></a><a href="visarelax/"><img src="img/visarelax.png" alt=""><b>VisaRelax</b></a><a href="visacode/"><img src="img/visacode.png" alt=""><b>VisaCode</b></a><a href="visakids/"><img src="img/visakids.png" alt=""><b>VisaKids</b></a><a href="#visareport"><img src="img/visareport.png" alt=""><b>VisaReport</b></a><a href="#visasense"><img src="img/visasense.png" alt=""><b>VisaSense</b></a></nav>
+  <nav aria-label="Apps"><a href="visapdf/"><img src="img/visapdf.png" alt=""><b>VisaPdf</b></a><a href="visaplay/"><img src="img/visaplay.png" alt=""><b>VisaPlay</b></a><a href="visacook/"><img src="img/visacook.png" alt=""><b>VisaCook</b></a><a href="visasched/"><img src="img/visasched.png" alt=""><b>VisaSched</b></a><a href="visakeep/"><img src="img/visakeep.png" alt=""><b>VisaKeep</b></a><a href="visarelax/"><img src="img/visarelax.png" alt=""><b>VisaRelax</b></a><a href="visacode/"><img src="img/visacode.png" alt=""><b>VisaCode</b></a><a href="visakids/"><img src="img/visakids.png" alt=""><b>VisaKids</b></a><a href="#visareport"><img src="img/visareport.png" alt=""><b>VisaReport</b></a><a href="#visasense"><img src="img/visasense.png?v=2" alt=""><b>VisaSense</b></a></nav>
 </div></header>
 
 <main>
-<section class="hero"><div class="glow"></div><div class="ledgrid" data-par="0.08"></div>
+<section class="hero"><canvas id="world" aria-hidden="true"></canvas><div class="glow"></div><div class="ledgrid" data-par="0.08"></div>
   <div class="wrap hero-grid">
-    <div>
+    <div class="hero-head">
       <span class="kicker rv"><span class="live"></span>The Visagie Family of Apps</span>
       <h1 class="rv d1">Small apps.<br><span class="shine">Seriously powerful.</span></h1>
-      <p class="lede rv d2">A PDF office in your pocket. A player that plays everything. A kitchen that plans itself. A phone on autopilot. Dates that never slip. Games for the whole family. Coding lessons with a springbok – and maths &amp; spelling for the little ones.
-        Ten Android apps that work on their own – and together they feel like magic.</p>
+    </div>
+
+    <div class="gstage" aria-hidden="true"><span class="gname"></span></div>
+
+    <div class="groups rv d2" id="family">
+      <h2>What do you need today?</h2>
+      <div class="gtabs" role="tablist" aria-label="App groups"></div>
+      <div class="gpanels"></div>
+    </div>
+
+    <div class="hero-more">
       <div class="cta-row rv d3"><a class="btn btn-gold" href="visapdf/">✨ See what's new in VisaPdf</a><a class="btn btn-ghost" href="#apps">Meet the family ↓</a></div>
       <div class="chips rv d4"><span class="chip">🔒 No accounts</span><span class="chip">🆓 Free to try</span><span class="chip">⭐ Pro once-off – no subscription</span><span class="chip">🇿🇦 Made in South Africa</span></div>
     </div>
 
-    <div class="family rv z d2" id="family">
-      <svg class="lines" viewBox="0 0 100 100" aria-hidden="true">
-        <circle class="ring" cx="50" cy="50" r="44"/>
-        <path id="p-keep" class="track" d="M50 48 Q48.3 27 31 15"/>
-        <path id="p-play" class="track" d="M50 48 Q67.3 36 69 15"/>
-        <path id="p-cook" class="track" d="M50 48 Q69 57 88 48"/>
-        <path id="p-pdf" class="track" d="M50 48 Q51.7 69 69 81"/>
-        <path id="p-code" class="track" d="M50 48 Q33 58 23 77"/>
-        <path id="p-kids" class="track" d="M50 48 Q45 68 41 89"/>
-        <path id="p-relax" class="track" d="M50 48 Q31 39 12 48"/>
-        <path class="flow" data-k="keep" d="M50 48 Q48.3 27 31 15"/>
-        <path class="flow" data-k="play" d="M50 48 Q67.3 36 69 15"/>
-        <path class="flow" data-k="cook" d="M50 48 Q69 57 88 48"/>
-        <path class="flow" data-k="pdf" d="M50 48 Q51.7 69 69 81"/>
-        <path class="flow" data-k="code" d="M50 48 Q33 58 23 77"/>
-        <path class="flow" data-k="code" d="M50 48 Q45 68 41 89"/>
-        <path class="flow" data-k="relax" d="M50 48 Q31 39 12 48"/>
-        <circle class="spark" data-k="keep" r="1.1"><animateMotion dur="2.4s" repeatCount="indefinite"><mpath href="#p-keep"/></animateMotion></circle>
-        <circle class="spark" data-k="play" r="1.1"><animateMotion dur="2.2s" repeatCount="indefinite"><mpath href="#p-play"/></animateMotion></circle>
-        <circle class="spark" data-k="cook" r="1.1"><animateMotion dur="2.6s" repeatCount="indefinite"><mpath href="#p-cook"/></animateMotion></circle>
-        <circle class="spark" data-k="pdf" r="1.1"><animateMotion dur="3s" repeatCount="indefinite"><mpath href="#p-pdf"/></animateMotion></circle>
-        <circle class="spark" data-k="code" r="1.1"><animateMotion dur="2.5s" repeatCount="indefinite"><mpath href="#p-code"/></animateMotion></circle>
-        <circle class="spark" data-k="code" r="1.1"><animateMotion dur="2.7s" repeatCount="indefinite"><mpath href="#p-kids"/></animateMotion></circle>
-        <circle class="spark" data-k="relax" r="1.1"><animateMotion dur="2.8s" repeatCount="indefinite"><mpath href="#p-relax"/></animateMotion></circle>
-      </svg>
-      <span class="tag" data-k="keep" style="left:23%;top:30%">Mon 07:30 · what's due</span>
-      <span class="tag" data-k="play" style="left:76%;top:30%">16:00 · radio on</span>
-      <span class="tag" data-k="cook" style="left:88%;top:65%">17:00 · dinner</span>
-      <span class="tag" data-k="pdf" style="left:69%;top:98%">17:30 · paperwork</span>
-      <span class="tag" data-k="code" style="left:14%;top:96%">15:30 · learning time</span>
-      <span class="tag" data-k="relax" style="left:12%;top:65%">20:00 · game night</span>
-      <a class="node sat" data-k="keep" href="visakeep/" style="left:31%;top:15%"><img src="img/visakeep.png" alt=""><b>VisaKeep</b></a>
-      <a class="node sat" data-k="play" href="visaplay/" style="left:69%;top:15%"><img src="img/visaplay.png" alt=""><b>VisaPlay</b></a>
-      <a class="node sat" data-k="cook" href="visacook/" style="left:88%;top:48%"><img src="img/visacook.png" alt=""><b>VisaCook</b></a>
-      <a class="node sat" data-k="pdf" href="visapdf/" style="left:69%;top:81%"><img src="img/visapdf.png" alt=""><b>VisaPdf</b></a>
-      <a class="node sat" data-k="code" href="visacode/" style="left:23%;top:77%"><img src="img/visacode.png" alt=""><b>VisaCode</b></a>
-      <a class="node sat" data-k="code" href="visakids/" style="left:41%;top:89%"><img src="img/visakids.png" alt=""><b>VisaKids</b></a>
-      <a class="node sat" data-k="relax" href="visarelax/" style="left:12%;top:48%"><img src="img/visarelax.png" alt=""><b>VisaRelax</b></a>
-      <a class="node hub" href="visasched/" style="left:50%;top:52%">
-        <span class="halo"><svg class="led" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="46"/></svg>
-        <img src="img/visasched.png" alt=""></span><b>VisaSched</b><small>keeps time</small></a>
-    </div>
   </div>
 </section>
 
@@ -341,7 +342,7 @@
         <img src="shots/visasense/s1.webp" alt="VisaSense phone tests" class="on" loading="lazy" width="480" height="960"><img src="shots/visasense/s2.webp" alt="" loading="lazy" width="480" height="960"><img src="shots/visasense/s3.webp" alt="" loading="lazy" width="480" height="960"><img src="shots/visasense/s4.webp" alt="" loading="lazy" width="480" height="960">
       </div><div class="glare"></div></div></div>
       <div class="rv r">
-        <header><img src="img/visasense.png" alt=""><div><h3>VisaSense</h3><div class="line">Phone info &amp; tests</div></div></header>
+        <header><img src="img/visasense.png?v=2" alt=""><div><h3>VisaSense</h3><div class="line">Phone info &amp; tests</div></div></header>
         <p class="big">Is everything on this phone still working? Test it part by part, watch every sensor live and read the real battery numbers. Handy when you buy or sell a second-hand phone.</p>
         <ul><li>14 tests: screen, touch, speaker, microphone, GPS, charging and more</li><li>Battery, Wi-Fi signal and all the specs in plain words</li><li>Only measures while it is open</li><li>Phone report as PDF, sensor recordings and the full apps list <span class="pro-tag">Pro</span></li></ul>
         <div class="cta-row"><span data-play="visagie.philip.visasense"><span class="soon">Coming soon to Google Play</span></span></div>
@@ -439,6 +440,7 @@
   <div><h4>Contact</h4><p><a href="mailto:philip.visadev@gmail.com">philip.visadev@gmail.com</a></p><p><a href="https://discord.gg/2tJfpvQfc" target="_blank" rel="noopener">Discord community</a></p></div>
 </div><p class="made">Made in South Africa · Google Play and the Google Play logo are trademarks of Google LLC.</p></div></footer>
 
+<script src="assets/world.js?v=7"></script>
 <script>
 /* ---- The app list lives in apps.json (the apps' "More Visa apps" screen reads the same file). Edit it there. ---- */
 const STORIES = {
@@ -460,8 +462,41 @@ const playSvg = document.querySelector(".btn-play svg").outerHTML;
 const slug = a => a.name.toLowerCase();
 const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 
+/* ---- main screen: the groups and their apps, straight from apps.json ---- */
+const GLOW = { day: "#f2bd4b", tools: "#3fae7c", learn: "#e3e6ea" };
+let world = null;
+function drawGroups(data, apps){
+  const box = document.getElementById("family"), tabs = box.querySelector(".gtabs"), panels = box.querySelector(".gpanels");
+  const groups = (data.groups || []).map(g => ({ ...g, apps: apps.filter(a => a.group === g.id) })).filter(g => g.apps.length);
+  if (!groups.length) { box.hidden = true; return; }
+  const hrefOf = a => a.page === false ? "#" + slug(a) : slug(a) + "/";
+  tabs.innerHTML = groups.map(g => `<button class="gtab" role="tab" style="--c:${GLOW[g.id] || "#e8c98a"}" id="gt-${esc(g.id)}" aria-controls="gp-${esc(g.id)}">
+    <svg class="led" aria-hidden="true"><rect rx="31"/></svg><span class="num" aria-hidden="true">${g.apps.length}</span>
+    <span class="minis" aria-hidden="true">${g.apps.slice(0, 4).map(a => `<img src="${esc(a.icon)}" alt="">`).join("")}</span><b>${esc(g.name)}</b></button>`).join("");
+  panels.innerHTML = groups.map(g => `<div class="gpanel" role="tabpanel" style="--c:${GLOW[g.id] || "#e8c98a"}" id="gp-${esc(g.id)}" aria-labelledby="gt-${esc(g.id)}">${g.apps.map(a =>
+    `<a class="gapp" href="${hrefOf(a)}"><img src="${esc(a.icon)}" alt=""><span><b>${esc(a.name)}</b><small>${esc(a.short || a.tagline)}</small></span>${a.live ? "" : "<i>Soon</i>"}</a>`).join("")}</div>`).join("");
+  const btns = [...tabs.children];
+  const open = i => { btns.forEach((b, n) => { b.setAttribute("aria-selected", n === i); b.tabIndex = n === i ? 0 : -1; panels.children[n].classList.toggle("on", n === i); }); if (world) world.select(i); };
+  btns.forEach((b, i) => {
+    b.addEventListener("click", () => open(i));
+    b.addEventListener("keydown", e => { const d = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (!d) return; e.preventDefault(); const n = (i + d + btns.length) % btns.length; open(n); btns[n].focus(); });
+  });
+  /* the 3D islands: an extra, the page works the same without them */
+  const hero = box.closest(".hero"), stage = hero.querySelector(".gstage"), name = stage.querySelector(".gname"), cv = document.getElementById("world");
+  if (window.VisaWorld && !world) {
+    hero.classList.add("world");
+    try { world = VisaWorld(cv, stage, groups, { onSelect: open, onOpen: a => { location.href = hrefOf(a); },
+      label: (a, s) => { name.classList.toggle("on", !!a); if (!a) return; const c = cv.getBoundingClientRect(), b = stage.getBoundingClientRect(); name.textContent = a.name; name.style.left = c.left - b.left + s[0] * c.width + "px"; name.style.top = c.top - b.top + s[1] * c.height + "px"; } }); } catch (e) { console.warn(e); }
+    if (!world) hero.classList.remove("world");
+  }
+  panels.querySelectorAll(".gpanel").forEach((p, g) => [...p.children].forEach((el, i) => { const a = groups[g].apps[i];
+    ["pointerenter", "focus"].forEach(ev => el.addEventListener(ev, () => world && world.hover(a))); ["pointerleave", "blur"].forEach(ev => el.addEventListener(ev, () => world && world.hover(null))); }));
+  open(0);
+}
+
 fetch("apps.json", { cache: "no-cache" }).then(r => r.json()).then(data => {
   const apps = data.apps.slice().sort((a, b) => (a.order ?? 999) - (b.order ?? 999));
+  drawGroups(data, apps);
   document.getElementById("cards").innerHTML = apps.map(a => `
     <article class="card${a.hub ? " hubcard" : ""}">
       <header><img src="${esc(a.icon)}" alt=""><div><h3>${esc(a.name)}</h3><div class="line">${esc(a.tagline)}</div></div></header>
@@ -476,14 +511,14 @@ fetch("apps.json", { cache: "no-cache" }).then(r => r.json()).then(data => {
   const priv = apps.filter(a => a.privacy).map(a => `<a href="${slug(a)}/privacy.html">${esc(a.name)} privacy policy</a>`).join("<br>");
   if (priv) document.getElementById("privacy").innerHTML = priv;
 }).catch(() => {
+  document.getElementById("family").hidden = true;
   document.getElementById("cards").innerHTML = '<p>Our apps are on <a href="https://play.google.com/store/apps/dev?id=5667284812696899656">Google Play</a>.</p>';
 });
 
-/* ---- the family diagram + story card: cycles through the 6 examples until the visitor picks one ---- */
+/* ---- the story card: cycles through the 6 examples until the visitor picks one ---- */
 const order = ["keep","play","cook","pdf","code","relax"];
 let cur = 0, timer = null;
 function show(k){
-  document.querySelectorAll("#family [data-k]").forEach(el => el.classList.toggle("on", el.dataset.k === k));
   document.querySelectorAll("#story .pick button").forEach(b => b.setAttribute("aria-pressed", b.dataset.k === k));
   const s = STORIES[k];
   document.getElementById("s-when").innerHTML = s.when;
@@ -494,12 +529,9 @@ function show(k){
 }
 function pick(k){ clearInterval(timer); timer = null; show(k); }
 document.querySelectorAll("#story .pick button").forEach(el => el.addEventListener("click", () => pick(el.dataset.k)));
-/* the icons link to each app's page; pointing at one (or tabbing to it) shows its story */
-document.querySelectorAll("#family .sat").forEach(el => ["mouseenter","focus"].forEach(ev => el.addEventListener(ev, () => pick(el.dataset.k))));
 const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
 show("play");
-if (still) document.querySelector("#family svg.lines").pauseAnimations();
-else timer = setInterval(() => show(order[(cur + 1) % order.length]), 4500);
+if (!still) timer = setInterval(() => show(order[(cur + 1) % order.length]), 4500);
 </script>
 <script src="assets/site.js" defer></script>
 </body>
