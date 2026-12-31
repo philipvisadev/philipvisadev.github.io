@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Visagie Apps – small apps, seriously powerful</title>
-<meta name="description" content="Eight Android apps that work together: VisaPdf – the PDF office in your pocket, VisaPlay video &amp; music player with world radio, VisaCook recipes &amp; cocktails, VisaSched smart reminders, VisaKeep dates, lists &amp; budget, VisaRelax family games, VisaCode, learn to code with a springbok, and VisaKids, maths &amp; spelling for Grade RR to 3. Made in South Africa.">
+<meta name="description" content="Ten Android apps that work together: VisaPdf – the PDF office in your pocket, VisaPlay video &amp; music player with world radio, VisaCook recipes &amp; cocktails, VisaSched smart reminders, VisaKeep dates, lists &amp; budget, VisaRelax family games, VisaCode, learn to code with a springbok, VisaKids, maths &amp; spelling for Grade RR to 3, VisaReport community alerts and VisaSense phone tests. Made in South Africa.">
 <meta property="og:title" content="Visagie Apps – small apps, seriously powerful">
-<meta property="og:description" content="VisaPdf, VisaPlay, VisaCook, VisaSched, VisaKeep, VisaRelax, VisaCode and VisaKids: eight Android apps that work as one. Free, with a once-off Pro.">
+<meta property="og:description" content="VisaPdf, VisaPlay, VisaCook, VisaSched, VisaKeep, VisaRelax, VisaCode, VisaKids, VisaReport and VisaSense: ten Android apps that work as one. Free, with a once-off Pro.">
 <meta property="og:image" content="https://philipvisadev.github.io/img/visapdf.png">
 <meta name="theme-color" content="#24170C">
 <link rel="icon" href="img/visasched.png">
@@ -125,13 +125,16 @@
 .fact b{display:block;font-family:var(--head);font-size:22px;color:var(--emerald-deep);margin-bottom:4px}
 .fact span{color:var(--ink-muted)}
 @media (prefers-reduced-motion:reduce){.lines .flow,.hub .led circle{animation:none}}
+/* 10 apps in the top row: all visible with a mouse. Wide = icon + name, narrower = icons only */
+@media (min-width:621px){.bar nav{gap:0;mask-image:none;-webkit-mask-image:none}.bar nav a{font-size:13px;padding:7px 5px;gap:5px}}
+@media (min-width:621px) and (max-width:1199px){.bar nav a b{display:none}.bar nav a img{width:30px;height:30px;border-radius:8px}}
 </style>
 </head>
 <body data-root="">
 
 <header class="bar"><div class="wrap">
   <a class="brand" href="./" aria-current="page"><span class="dots"><i></i><i></i><i></i><i></i></span><span class="t">Visagie Apps</span></a>
-  <nav aria-label="Apps"><a href="visapdf/"><img src="img/visapdf.png" alt=""><b>VisaPdf</b></a><a href="visaplay/"><img src="img/visaplay.png" alt=""><b>VisaPlay</b></a><a href="visacook/"><img src="img/visacook.png" alt=""><b>VisaCook</b></a><a href="visasched/"><img src="img/visasched.png" alt=""><b>VisaSched</b></a><a href="visakeep/"><img src="img/visakeep.png" alt=""><b>VisaKeep</b></a><a href="visarelax/"><img src="img/visarelax.png" alt=""><b>VisaRelax</b></a><a href="visacode/"><img src="img/visacode.png" alt=""><b>VisaCode</b></a><a href="visakids/"><img src="img/visakids.png" alt=""><b>VisaKids</b></a></nav>
+  <nav aria-label="Apps"><a href="visapdf/"><img src="img/visapdf.png" alt=""><b>VisaPdf</b></a><a href="visaplay/"><img src="img/visaplay.png" alt=""><b>VisaPlay</b></a><a href="visacook/"><img src="img/visacook.png" alt=""><b>VisaCook</b></a><a href="visasched/"><img src="img/visasched.png" alt=""><b>VisaSched</b></a><a href="visakeep/"><img src="img/visakeep.png" alt=""><b>VisaKeep</b></a><a href="visarelax/"><img src="img/visarelax.png" alt=""><b>VisaRelax</b></a><a href="visacode/"><img src="img/visacode.png" alt=""><b>VisaCode</b></a><a href="visakids/"><img src="img/visakids.png" alt=""><b>VisaKids</b></a><a href="#visareport"><img src="img/visareport.png" alt=""><b>VisaReport</b></a><a href="#visasense"><img src="img/visasense.png" alt=""><b>VisaSense</b></a></nav>
 </div></header>
 
 <main>
@@ -141,9 +144,9 @@
       <span class="kicker rv"><span class="live"></span>The Visagie Family of Apps</span>
       <h1 class="rv d1">Small apps.<br><span class="shine">Seriously powerful.</span></h1>
       <p class="lede rv d2">A PDF office in your pocket. A player that plays everything. A kitchen that plans itself. A phone on autopilot. Dates that never slip. Games for the whole family. Coding lessons with a springbok – and maths &amp; spelling for the little ones.
-        Eight Android apps that work on their own – and together they feel like magic.</p>
+        Ten Android apps that work on their own – and together they feel like magic.</p>
       <div class="cta-row rv d3"><a class="btn btn-gold" href="visapdf/">✨ See what's new in VisaPdf</a><a class="btn btn-ghost" href="#apps">Meet the family ↓</a></div>
-      <div class="chips rv d4"><span class="chip">🔒 Nothing uploaded</span><span class="chip">🆓 Free to try</span><span class="chip">⭐ Pro once-off – no subscription</span><span class="chip">🇿🇦 Made in South Africa</span></div>
+      <div class="chips rv d4"><span class="chip">🔒 No accounts</span><span class="chip">🆓 Free to try</span><span class="chip">⭐ Pro once-off – no subscription</span><span class="chip">🇿🇦 Made in South Africa</span></div>
     </div>
 
     <div class="family rv z d2" id="family">
@@ -320,6 +323,30 @@
         <div class="cta-row"><a class="btn btn-gold" href="visacode/">Tutorial &amp; Pro →</a><span data-play="visagie.philip.visacode"><a class="btn btn-play" href="https://play.google.com/store/apps/details?id=visagie.philip.visacode"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#34A853" d="M3.6 2.3 13.4 12l-9.8 9.7c-.4-.2-.6-.6-.6-1.1V3.4c0-.5.2-.9.6-1.1z"/><path fill="#FBBC04" d="m16.8 8.6-3.4 3.4 3.4 3.4 3.9-2.2c.8-.5.8-1.7 0-2.2z"/><path fill="#4285F4" d="M3.6 21.7 13.4 12l3.4 3.4-11.5 6.5c-.6.3-1.2.2-1.7-.2z"/><path fill="#EA4335" d="M3.6 2.3c.5-.4 1.1-.5 1.7-.2l11.5 6.5-3.4 3.4z"/></svg><span><small>Get it on</small><b>Google Play</b></span></a></span></div>
       </div>
     </article>
+
+    <div class="learnhead rv"><span class="kicker">Coming soon</span><h3>Two new apps on the way.</h3><p>Our testers are trying them out now.</p></div>
+    <article class="approw flip" id="visareport" style="scroll-margin-top:90px">
+      <div class="ph rv r"><div class="phone tilt"><div class="scr" data-cycle="2800">
+        <img src="shots/visareport/s1.webp" alt="VisaReport: tap what happened" class="on" loading="lazy" width="480" height="960"><img src="shots/visareport/s2.webp" alt="" loading="lazy" width="480" height="960"><img src="shots/visareport/s3.webp" alt="" loading="lazy" width="480" height="960"><img src="shots/visareport/s4.webp" alt="" loading="lazy" width="480" height="960">
+      </div><div class="glare"></div></div></div>
+      <div class="rv l">
+        <header><img src="img/visareport.png" alt=""><div><h3>VisaReport</h3><div class="line">Community reports near you</div></div></header>
+        <p class="big">Power out? Road blocked? Fire on the hill? Tap what happened, check the place and send. See what the people around you are reporting, live on the map.</p>
+        <ul><li>No account and no typing</li><li>People nearby tap “I saw it too”, “Not true” or “It is over”</li><li>Your own SOS page: emergency numbers, your address to read out, and your people</li><li>A community app: not the police or an emergency service. In an emergency, phone your local emergency number first</li><li>Full history and trends <span class="pro-tag">Pro</span></li></ul>
+        <div class="cta-row"><span data-play="visagie.philip.visareport"><span class="soon">Coming soon to Google Play</span></span></div>
+      </div>
+    </article>
+    <article class="approw" id="visasense" style="scroll-margin-top:90px">
+      <div class="ph rv l"><div class="phone tilt"><div class="scr" data-cycle="2800">
+        <img src="shots/visasense/s1.webp" alt="VisaSense phone tests" class="on" loading="lazy" width="480" height="960"><img src="shots/visasense/s2.webp" alt="" loading="lazy" width="480" height="960"><img src="shots/visasense/s3.webp" alt="" loading="lazy" width="480" height="960"><img src="shots/visasense/s4.webp" alt="" loading="lazy" width="480" height="960">
+      </div><div class="glare"></div></div></div>
+      <div class="rv r">
+        <header><img src="img/visasense.png" alt=""><div><h3>VisaSense</h3><div class="line">Phone info &amp; tests</div></div></header>
+        <p class="big">Is everything on this phone still working? Test it part by part, watch every sensor live and read the real battery numbers. Handy when you buy or sell a second-hand phone.</p>
+        <ul><li>14 tests: screen, touch, speaker, microphone, GPS, charging and more</li><li>Battery, Wi-Fi signal and all the specs in plain words</li><li>Only measures while it is open</li><li>Phone report as PDF, sensor recordings and the full apps list <span class="pro-tag">Pro</span></li></ul>
+        <div class="cta-row"><span data-play="visagie.philip.visasense"><span class="soon">Coming soon to Google Play</span></span></div>
+      </div>
+    </article>
   </div>
 </section>
 
@@ -381,7 +408,7 @@
 <!-- ===== cards from apps.json (the apps' "More Visa apps" screen reads the same file) ===== -->
 <section class="sandbg" id="family-cards">
   <div class="wrap">
-    <div class="sec-head rv"><h2>Get the apps</h2><p>All on Google Play. Pro is a once-off payment – no subscriptions.</p></div>
+    <div class="sec-head rv"><h2>Get the apps</h2><p>On Google Play now, or coming soon. Pro is a once-off payment – no subscriptions.</p></div>
     <div class="cards" id="cards"></div>
   </div>
 </section>
@@ -397,7 +424,7 @@
 <section class="light">
   <div class="wrap">
     <div class="facts">
-      <div class="fact rv d1"><b>Nothing uploaded</b><span>Your documents, videos, recipes, reminders, code and your child's progress stay on your phone. No accounts, no sign-up.</span></div>
+      <div class="fact rv d1"><b>Your things stay yours</b><span>Your documents, videos, recipes, reminders, code and your child's progress stay on your phone. Only what you choose to report in VisaReport is shared with other people. No accounts, no sign-up.</span></div>
       <div class="fact rv d2"><b>You stay in charge</b><span>Every app works on its own. VisaSched only opens an app when you made the rule – it never deletes or sends anything for you.</span></div>
       <div class="fact rv d3"><b>Made in South Africa</b><span>Built by a small team and tested by real people on real phones, tablets and car radios.</span></div>
     </div>
@@ -408,7 +435,7 @@
 <footer id="contact"><div class="wrap"><div class="cols">
   <div><h4>Visagie Apps</h4><p>Simple, powerful Android apps<br>by the Visagie Apps team, South Africa.</p></div>
   <div><h4>Tutorials</h4><p><a href="visapdf/">VisaPdf</a></p><p><a href="visaplay/">VisaPlay</a></p><p><a href="visacook/">VisaCook</a></p><p><a href="visasched/">VisaSched</a></p><p><a href="visakeep/">VisaKeep</a></p><p><a href="visarelax/">VisaRelax</a></p><p><a href="visacode/">VisaCode</a></p><p><a href="visakids/">VisaKids</a></p></div>
-  <div><h4>Privacy</h4><p id="privacy"><a href="visasched/privacy.html">VisaSched privacy policy</a><br><a href="visaplay/privacy.html">VisaPlay privacy policy</a><br><a href="visacook/privacy.html">VisaCook privacy policy</a><br><a href="visapdf/privacy.html">VisaPdf privacy policy</a><br><a href="visakeep/privacy.html">VisaKeep privacy policy</a><br><a href="visarelax/privacy.html">VisaRelax privacy policy</a><br><a href="visacode/privacy.html">VisaCode privacy policy</a><br><a href="visakids/privacy.html">VisaKids privacy policy</a></p></div>
+  <div><h4>Privacy</h4><p id="privacy"><a href="visasched/privacy.html">VisaSched privacy policy</a><br><a href="visaplay/privacy.html">VisaPlay privacy policy</a><br><a href="visacook/privacy.html">VisaCook privacy policy</a><br><a href="visapdf/privacy.html">VisaPdf privacy policy</a><br><a href="visakeep/privacy.html">VisaKeep privacy policy</a><br><a href="visarelax/privacy.html">VisaRelax privacy policy</a><br><a href="visacode/privacy.html">VisaCode privacy policy</a><br><a href="visakids/privacy.html">VisaKids privacy policy</a><br><a href="visareport/privacy.html">VisaReport privacy policy</a><br><a href="visasense/privacy.html">VisaSense privacy policy</a></p></div>
   <div><h4>Contact</h4><p><a href="mailto:philip.visadev@gmail.com">philip.visadev@gmail.com</a></p><p><a href="https://discord.gg/2tJfpvQfc" target="_blank" rel="noopener">Discord community</a></p></div>
 </div><p class="made">Made in South Africa · Google Play and the Google Play logo are trademarks of Google LLC.</p></div></footer>
 
@@ -442,7 +469,7 @@ fetch("apps.json", { cache: "no-cache" }).then(r => r.json()).then(data => {
       <div class="links">
         ${a.live ? `<a class="btn btn-play" href="${playUrl(a.id)}">${playSvg}<span><small>Get it on</small><b>Google Play</b></span></a>`
                  : `<span class="soon">Coming soon to Google Play</span>`}
-        <a class="small" href="${slug(a)}/">Tutorial</a>
+        ${a.page === false ? "" : `<a class="small" href="${slug(a)}/">Tutorial</a>`}
         ${a.privacy ? `<a class="small" href="${slug(a)}/privacy.html">Privacy</a>` : ""}
       </div>
     </article>`).join("");

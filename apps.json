@@ -1,5 +1,5 @@
 {
-  "_help": "The ONE list of Visagie apps. Read by the website home page and by every app's 'More Visa apps' screen (no app update needed). New app: add a block, keep live:false until it is public on Google Play, then set live:true. Apps only show live apps to the public; test builds show all. icon = path on this site (256x256 PNG in img/). order = lower comes first.",
+  "_help": "The ONE list of Visagie apps. Read by the website home page and by every app's 'More Visa apps' screen (no app update needed). New app: add a block, keep live:false until it is public on Google Play, then set live:true. Apps only show live apps to the public; test builds show all. icon = path on this site (256x256 PNG in img/). order = lower comes first. page:false = no tutorial page yet (no Tutorial link).",
   "version": 1,
   "_discord": "Our Discord community invite. Shown as a 'Join our Discord' card in every app's More Visa apps screen (no app update needed) and on the home page. discordNotIn = apps that must NOT show it (kids / Families apps – Discord is 13+).",
   "discord": "https://discord.gg/2tJfpvQfc",
@@ -166,6 +166,45 @@
       "privacy": true,
       "isNew": true,
       "order": 8
+    },
+    {
+      "id": "visagie.philip.visareport",
+      "business": false,
+      "page": false,
+      "name": "VisaReport",
+      "tagline": "Community reports near you",
+      "about": "See and report crime, road trouble, fires, storms and power outages near you.",
+      "points": [
+        "Report what you see in a few taps, no account",
+        "Live map of what is going on now",
+        "People nearby confirm it or say it is over",
+        "Your own SOS page with your people and numbers"
+      ],
+      "category": "Everyday",
+      "icon": "img/visareport.png",
+      "live": false,
+      "privacy": true,
+      "isNew": true,
+      "order": 9
+    },
+    {
+      "id": "visagie.philip.visasense",
+      "business": false,
+      "page": false,
+      "name": "VisaSense",
+      "tagline": "Phone info & tests",
+      "about": "Test your phone part by part, see every sensor live, and read the real battery, Wi-Fi and phone details.",
+      "points": [
+        "14 phone tests – handy when you buy or sell a phone",
+        "Every sensor live, with moving graphs",
+        "Battery, Wi-Fi signal and all the specs in plain words"
+      ],
+      "category": "Tools",
+      "icon": "img/visasense.png",
+      "live": false,
+      "privacy": true,
+      "isNew": true,
+      "order": 10
     }
   ]
 }
