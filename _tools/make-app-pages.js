@@ -21,6 +21,8 @@ const NAV = [
   { slug: "visarelax", name: "VisaRelax", line: "22 family games" },
   { slug: "visacode", name: "VisaCode", line: "Learn to code with a springbok" },
   { slug: "visakids", name: "VisaKids", line: "Maths & spelling, Grade RR–3" },
+  { slug: "visareport", name: "VisaReport", line: "What happens near you" },
+  { slug: "visasense", name: "VisaSense", line: "Test your phone", v: "?v=2" },   // v = new icon picture
 ];
 
 const esc = s => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
@@ -34,7 +36,7 @@ const img = (a, f, alt, extra = "") => `<img src="${shot(a, f)}" alt="${esc(alt 
 function nav(cur) {
   return `<header class="bar"><div class="wrap">
   <a class="brand" href="../"><span class="dots"><i></i><i></i><i></i><i></i></span><span class="t">Visagie Apps</span></a>
-  <nav aria-label="Apps">${NAV.map(n => `<a href="../${n.slug}/"${n.slug === cur ? ' aria-current="page"' : ""}><img src="../img/${n.slug}.png" alt=""><b>${n.name}</b></a>`).join("")}</nav>
+  <nav aria-label="Apps">${NAV.map(n => `<a href="../${n.slug}/"${n.slug === cur ? ' aria-current="page"' : ""}><img src="../img/${n.slug}.png${n.v || ""}" alt=""><b>${n.name}</b></a>`).join("")}</nav>
 </div></header>`;
 }
 
@@ -135,8 +137,8 @@ const faq = a => a.faq ? `<section class="light"><div class="wrap">${head({ titl
 
 function family(a) {
   const others = NAV.filter(n => n.slug !== a.slug);
-  return `<section class="sandbg"><div class="wrap">${head({ kicker: "The Visagie family", title: "Better together", lede: "Every Visa app works on its own – and they find each other by themselves. VisaSched can even start the others at the right moment." })}
-<div class="family-strip">${others.map((n, i) => `<a class="fam rv d${i + 1}" href="../${n.slug}/"><img src="../img/${n.slug}.png" alt="" loading="lazy"><span><b>${n.name}</b><span>${n.line} →</span></span></a>`).join("")}</div></div></section>`;
+  return `<section class="sandbg"><div class="wrap">${head({ kicker: "The Visagie family", title: "Better together", lede: a.familyLede || "Every Visa app works on its own – and they find each other by themselves. VisaSched can even start the others at the right moment." })}
+<div class="family-strip">${others.map((n, i) => `<a class="fam rv d${i + 1}" href="../${n.slug}/"><img src="../img/${n.slug}.png${n.v || ""}" alt="" loading="lazy"><span><b>${n.name}</b><span>${n.line} →</span></span></a>`).join("")}</div></div></section>`;
 }
 
 function page(a) {
