@@ -30,11 +30,13 @@ p{margin:0}
 @keyframes blink{0%,70%,100%{opacity:1}35%{opacity:.35}}
 .bar nav{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;margin-left:auto;mask-image:linear-gradient(90deg,#000 88%,transparent)}
 .bar nav::-webkit-scrollbar{display:none}
+/* never shrink the icons: the row swipes sideways instead, however many apps there are */
+.bar nav a,.bar nav a img{flex:none}
 .bar nav a{color:var(--sand);text-decoration:none;font-weight:800;font-size:14px;padding:7px 12px;border-radius:999px;white-space:nowrap;display:flex;align-items:center;gap:7px}
 .bar nav a img{width:20px;height:20px;border-radius:6px}
 .bar nav a:hover{color:var(--gold)}
 .bar nav a[aria-current=page]{background:var(--gold);color:var(--espresso)}
-@media (max-width:620px){.brand span.t{display:none}.bar nav{mask-image:none}.bar nav a{padding:7px 9px}.bar nav a b{display:none}.bar nav a img{width:26px;height:26px}}
+@media (max-width:620px){.brand span.t{display:none}.bar .wrap{gap:8px;padding-right:0}.bar nav{min-width:0;gap:2px;padding:0 28px 0 10px;overscroll-behavior-x:contain;-webkit-mask-image:linear-gradient(90deg,transparent,#000 12px,#000 calc(100% - 32px),transparent);mask-image:linear-gradient(90deg,transparent,#000 12px,#000 calc(100% - 32px),transparent)}.bar nav a{padding:5px 6px}.bar nav a b{display:none}.bar nav a img{width:38px;height:38px;border-radius:10px}}
 
 /* ---------- dark hero ---------- */
 .hero{position:relative;background:var(--espresso);color:var(--cream);overflow:hidden;isolation:isolate;padding:70px 0 90px}

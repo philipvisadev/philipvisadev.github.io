@@ -119,3 +119,9 @@
     });
   }).catch(() => {});
 })();
+
+/* top icon row: on an app's page, slide the row so that app's icon is in view */
+(() => {
+  const nav = document.querySelector(".bar nav"), on = nav && nav.querySelector("[aria-current=page]");
+  if (on) nav.scrollLeft += on.getBoundingClientRect().left - nav.getBoundingClientRect().left - (nav.clientWidth - on.offsetWidth) / 2;
+})();
