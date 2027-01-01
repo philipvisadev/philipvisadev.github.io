@@ -2,11 +2,11 @@
 // Own game names only (no Tetris / Connect 4 / Bejeweled …). No "kids" wording (target audience 13+).
 module.exports = {
   id: "visagie.philip.visarelax",
-  title: "VisaRelax – 25 family games in one app",
+  title: "VisaRelax – 20+ family games in one app",
   description: "Chess, checkers, puzzles and arcade fun in one small app. Play the phone, a friend, or 2 phones in the same room – no internet needed. Beat the Boss and collect 150 gel stickers.",
   hero: {
     kicker: "Board games · Puzzles · Arcade",
-    title: '25 games, <span class="shine">one app.</span>',
+    title: '20+ games, <span class="shine">one app.</span>',
     lede: "A whole games cupboard in your pocket. Play the phone, hand it across the table, or link 2 phones in the same room. Win keys, beat the Boss, collect stickers.",
     chips: ["♟️ Chess & checkers", "🧩 Sudoku & puzzles", "💎 Arcade", "📶 2 phones, no data", "😈 Boss battles", "🦊 150 stickers"],
     stage: [["s1.webp", "s2.webp", "s5.webp", "s7.webp"], "s6.webp", "s8.webp"],
@@ -19,7 +19,7 @@ module.exports = {
   ticker: ["Chess", "Checkers", "Four in a Row", "Sudoku", "Word Search", "Number Merge", "Box Pusher", "Memory Match",
     "Snake", "Blocks", "Gem Swap", "Road Hopper", "Pool", "Pinball", "Mud Racers", "Soccer", "Rugby", "Naboom Fast Life"],
   stats: [
-    { n: 25, label: "games in one app" },
+    { n: 20, suf: "+", label: "games in one app" },
     { n: 150, label: "gel stickers to collect" },
     { n: 3, label: "levels – Easy, Normal, Hard" },
     { t: "Once", label: "Pro is a once-off – no subscription" },
