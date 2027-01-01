@@ -18,7 +18,7 @@ const NAV = [
   { slug: "visacook", name: "VisaCook", line: "Recipes, cocktails, groceries" },
   { slug: "visasched", name: "VisaSched", line: "Your phone on autopilot" },
   { slug: "visakeep", name: "VisaKeep", line: "Your home admin, sorted" },
-  { slug: "visarelax", name: "VisaRelax", line: "22 family games" },
+  { slug: "visarelax", name: "VisaRelax", line: "25 family games" },
   { slug: "visacode", name: "VisaCode", line: "Learn to code with a springbok" },
   { slug: "visakids", name: "VisaKids", line: "Maths & spelling, Grade RR–3" },
   { slug: "visareport", name: "VisaReport", line: "What happens near you" },

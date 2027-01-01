@@ -119,18 +119,18 @@
       "pro": { "zar": "R49.99", "usd": "$2.99" },
       "business": false,
       "name": "VisaRelax",
-      "tagline": "22 family games in one app",
+      "tagline": "25 family games in one app",
       "about": "Chess, checkers, puzzles and arcade – play the phone, a friend, or 2 phones in the same room.",
       "points": [
-        "Board games, puzzles and arcade – 22 in one",
+        "Board games, puzzles and arcade – 25 in one",
         "Play on 2 phones, no internet needed",
         "Beat the Boss, collect 150 gel stickers"
       ],
       "category": "Games",
       "icon": "img/visarelax.png",
       "clip": "clips/visarelax.mp4?v=ba6012",
-      "scenes": [{"at": 0, "text": "22 games in one app"}, {"at": 3.2, "text": "Play a friend"}, {"at": 6.4, "text": "Beat the boss"}],
-      "live": false,
+      "scenes": [{"at": 0, "text": "25 games in one app"}, {"at": 3.2, "text": "Play a friend"}, {"at": 6.4, "text": "Beat the boss"}],
+      "live": true,
       "privacy": true,
       "isNew": true,
       "order": 6
